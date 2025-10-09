@@ -1,0 +1,18 @@
+<div class="container text-center mt-5">
+  <h1>New Game</h1>
+  <div class="letters my-3">
+    <% @letters.each do |letter| %>
+      <span class="badge bg-primary fs-3 m-1"><%= letter %></span>
+    <% end %>
+  </div>
+
+  <form action="/score" method="post" data-turbo="false">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+    <%= hidden_field_tag :letters, @letters.join(" ") %>
+
+    <div class="mb-3">
+      <input type="text" name="word" placeholder="Enter your word" class="form-control text-center">
+    </div>
+    <button type="submit" class="btn btn-success">Submit</button>
+  </form>
+</div>
